@@ -1,0 +1,21 @@
+# build output
+/dist
+/out-tsc
+/.angular
+/tmp
+
+# dependencies
+/node_modules
+
+# local env + Vercel
+.env
+.env.local
+.vercel
+
+# editors / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+npm-debug.log
+yarn-error.log

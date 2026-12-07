@@ -1,0 +1,32 @@
+  <section class="block" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="contact rv z">
+        <div class="c-left">
+          <h2 id="contact-h">Get In Touch</h2>
+          <p class="lead">I'm open to new opportunities and collaborations. Feel free to reach out, I'd love to connect.</p>
+          <div class="info static"><span class="ib"><svg class="ic"><use href="#i-pin"/></svg></span><div><small>Location</small><span class="v">Chennai, Tamil Nadu, India</span></div></div>
+          <button class="info" type="button" (click)="copy('email', $event)"><span class="ib"><svg class="ic"><use href="#i-mail"/></svg></span><div><small>Email</small><span class="v">ilamvikram27&#64;gmail.com</span><em>{{ copyLabel('email') }}</em></div></button>
+          <button class="info" type="button" (click)="copy('phone', $event)"><span class="ib"><svg class="ic"><use href="#i-phone"/></svg></span><div><small>Phone</small><span class="v">+91 9385375007</span><em>{{ copyLabel('phone') }}</em></div></button>
+          <a class="info" href="https://github.com/ilamvikram" target="_blank" rel="noopener noreferrer"><span class="ib"><svg class="ic"><use href="#i-github"/></svg></span><div><small>GitHub</small><span class="v">github.com/ilamvikram</span><em>Open profile</em></div></a>
+        </div>
+        <div class="c-right">
+          <h3>Let's Build Something Great!</h3>
+          <p class="lead">Write your message and press Submit. It goes straight to my WhatsApp, and I will reply as soon as I can.</p>
+          <form id="contact-form" novalidate (submit)="submit($event)">
+            <div class="field"><label for="f-name">Full Name</label><div class="input"><svg class="ic"><use href="#i-user"/></svg><input id="f-name" #nameInput type="text" autocomplete="name" placeholder="Enter your name" [value]="name()" (input)="name.set($any($event.target).value)"></div></div>
+            <div class="field"><label for="f-email">Email Address <span class="opt">(optional)</span></label><div class="input"><svg class="ic"><use href="#i-mail"/></svg><input id="f-email" type="email" autocomplete="email" placeholder="Enter your email" [value]="email()" (input)="email.set($any($event.target).value)"></div></div>
+            <div class="field"><label for="f-msg">Message</label><div class="input"><svg class="ic"><use href="#i-msg"/></svg><textarea id="f-msg" #msgInput placeholder="Tell me about the role or project..." [value]="message()" (input)="message.set($any($event.target).value)"></textarea></div></div>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" [value]="website()" (input)="website.set($any($event.target).value)">
+            <button class="btn submit" id="wa-send" type="submit" [disabled]="status() === 'sending'">{{ status() === 'sending' ? 'Sending...' : 'Submit' }}</button>
+            <p class="status" id="form-status" role="status" aria-live="polite">
+              @switch (status()) {
+                @case ('missing') { Please add your name and a message first. }
+                @case ('sent') { Message sent! It has reached my WhatsApp, I will reply soon. }
+                @case ('failed') { Could not send it automatically. <a [href]="href()" target="_blank" rel="noopener noreferrer">Send it through WhatsApp instead</a> or message me on <b>+91 93853 75007</b>. }
+              }
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>

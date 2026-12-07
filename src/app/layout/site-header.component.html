@@ -1,0 +1,16 @@
+<header class="nav-outer">
+  <div class="wrap">
+    <div class="nav">
+      <nav aria-label="Sections" style="min-width:0">
+        <ul class="nav-links">
+          &#64;for (l of links; track l.id) &#123;
+            <li><a [href]="'#' + l.id" [class.active]="active() === l.id">&#123;&#123; l.label &#125;&#125;</a></li>
+          &#125;
+        </ul>
+      </nav>
+      <button class="switch" type="button" aria-label="Dark mode" [attr.aria-pressed]="theme.dark()" (click)="theme.toggle()"><span class="knob"></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="progress" aria-hidden="true" [style.transform]="'scaleX(' + scroll.progress() + ')'"></div>
